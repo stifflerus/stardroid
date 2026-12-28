@@ -99,18 +99,18 @@ workflow of adding a new catalog object.
 ```bash
 adb devices                              # confirm target
 ./gradlew :app:installGmsDebug           # build + install
-adb shell am start -n com.google.android.stardroid/.ui.MainActivity
+adb shell am start -n com.google.android.stardroid.debug/com.google.android.stardroid.ui.MainActivity
 ```
 
-To uninstall: `adb uninstall com.google.android.stardroid`. Note v1 and v2 currently ship the
-same `applicationId` (v2 is designed to update the existing Play Store listing),
-so installing one over the other via `adb install -r` works but installing v2 debug alongside
-a v1 release build from Play Store can hit a signature mismatch — uninstall first if so.
+Debug builds use the app id `com.google.android.stardroid.debug`, so they install alongside the
+Play Store's Sky Map (v1 or v2 release, both `com.google.android.stardroid`). To uninstall a debug
+build: `adb uninstall com.google.android.stardroid.debug`. Release builds keep the bare id, so
+installing a release APK over the store's app can still hit a signature mismatch.
 
 ### Common Deployment Issues
 
-- `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: uninstall the existing app first —
-  `adb uninstall com.google.android.stardroid`.
+- `INSTALL_FAILED_UPDATE_INCOMPATIBLE`: uninstall the existing app with the same id first —
+  `adb uninstall com.google.android.stardroid.debug` for a debug build.
 - Device shows offline: `adb kill-server && adb start-server`.
 - Gradle can't find the SDK in a worktree: copy `local.properties` from the main checkout.
 - ktlint failures: run `./gradlew ktlintFormat`, then re-check. Inline trailing comments inside

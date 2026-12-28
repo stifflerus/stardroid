@@ -70,6 +70,12 @@ android {
     }
 
     buildTypes {
+        // A separate app id, so a debug build installs alongside the store's Sky Map. Firebase's
+        // resources name the release app, so a debug build's analytics and Remote Config may be
+        // refused; the app runs on Remote Config's shipped defaults then.
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
             val isBundleTask = gradle.startParameter.taskNames.any { it.contains("bundle") }
             signingConfig =
