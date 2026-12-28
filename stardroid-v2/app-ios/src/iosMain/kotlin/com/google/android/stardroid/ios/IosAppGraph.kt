@@ -86,6 +86,7 @@ import com.google.android.stardroid.ui.startup.iosAppVersionName
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
 import com.google.android.stardroid.ui.timetravel.toScrubberObjectRef
+import com.google.android.stardroid.ui.tonight.ObservingViewModel
 import com.google.android.stardroid.ui.tonight.PickInputs
 import com.google.android.stardroid.ui.tonight.RepositoryTonightClouds
 import com.google.android.stardroid.ui.tonight.TonightPickCache
@@ -93,6 +94,7 @@ import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.tonight.TonightWords
 import com.google.android.stardroid.ui.tonight.loadTextSource
+import com.google.android.stardroid.ui.tonight.observingTargets
 import com.google.android.stardroid.ui.tonight.pickInputs
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
@@ -588,6 +590,24 @@ class IosAppGraph(
             analytics = analytics,
             pick = tonightPickCache::pick,
             cloudSource = RepositoryTonightClouds(cloudForecast, settings, experiments),
+        )
+
+    fun observingViewModel(): ObservingViewModel =
+        ObservingViewModel(
+            now = Clock.System::now,
+            location = { settings.savedLocation.first() },
+            targets = { observingTargets(catalog(), locale.value) },
+            settings = settings,
+            words = {
+                val format = deviceTimeFormat()
+                TonightWords(
+                    NotificationText(loadTextSource(), format),
+                    format,
+                    deviceDateFormat(),
+                    deviceDateMediumFormat(),
+                    deviceHourFormat(),
+                )
+            },
         )
 
     /** Tells [onResult] whether a background refresh has anything to do now. */

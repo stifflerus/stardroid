@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
@@ -79,6 +80,8 @@ import com.google.android.stardroid.ui.startup.appVersionName
 import com.google.android.stardroid.ui.support.SupportScreen
 import com.google.android.stardroid.ui.theme.SkyMapTheme
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
+import com.google.android.stardroid.ui.tonight.ObservingViewModel
+import com.google.android.stardroid.ui.tonight.StarPartyBar
 import com.google.android.stardroid.ui.tonight.TonightSheet
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.widgets.WidgetsExplainerSheet
@@ -114,6 +117,7 @@ fun skyMapViewController(
     val gallery = graph.galleryViewModel()
     val calibration = graph.calibrationViewModel()
     val tonight = graph.tonightViewModel()
+    val observing = graph.observingViewModel()
     // Once per process (D151m): it delays itself so it doesn't compete with startup.
     graph.tonightPickWarmUp.start()
     return ComposeUIViewController {
@@ -130,6 +134,7 @@ fun skyMapViewController(
             gallery,
             calibration,
             tonight,
+            observing,
             startup,
             graph.announcementViewModel,
             onRequestAutoLocation = graph::requestAutoLocation,
@@ -158,6 +163,7 @@ private fun SkyMapScreen(
     galleryViewModel: GalleryViewModel,
     calibrationViewModel: CompassCalibrationViewModel,
     tonightViewModel: TonightViewModel,
+    observingViewModel: ObservingViewModel,
     startup: StartupViewModel,
     announcementViewModel: AnnouncementViewModel,
     onRequestAutoLocation: () -> Unit,
@@ -269,6 +275,18 @@ private fun SkyMapScreen(
             if (showWidgetsExplainer) {
                 WidgetsExplainerSheet(onDismiss = { showWidgetsExplainer = false })
             }
+            // Star party mode's bar rides over the map only, as on Android.
+            if (!covered) {
+                StarPartyBar(
+                    viewModel = observingViewModel,
+                    // Not a search of the user's own, so it stays out of the recents.
+                    onFind = {
+                        searchViewModel.selectById(CelestialObjectId(it), addToRecent = false)
+                    },
+                    onClearGuide = searchViewModel::cancelSearch,
+                    modifier = Modifier.align(Alignment.TopCenter),
+                )
+            }
             // Waits behind the terms, the tour and the pages, as the info card does.
             if (!covered) {
                 TonightSheet(
@@ -296,6 +314,7 @@ private fun SkyMapScreen(
                     },
                     widgetRow = null,
                     share = tonightShare,
+                    observing = observingViewModel,
                 )
             }
             // The edge swipe closes a page, as Android's system back pops its destination.

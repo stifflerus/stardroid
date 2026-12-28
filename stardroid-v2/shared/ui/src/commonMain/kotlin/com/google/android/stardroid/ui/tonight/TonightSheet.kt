@@ -33,6 +33,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -44,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.ObservingGear
 import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.highlightDot
 import com.google.android.stardroid.ui.common.OffscreenRenderHost
@@ -93,9 +95,12 @@ fun TonightSheet(
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
     share: TonightShareAction? = null,
+    observing: ObservingViewModel? = null,
 ) {
     val visible by viewModel.visible.collectAsState()
     val state by viewModel.state.collectAsState()
+    LaunchedEffect(visible, observing) { if (visible) observing?.refresh() }
+    val targets = observing?.state?.collectAsState()?.value
     // Held back until loaded, so it doesn't open as a title-only sliver and then jump.
     if (!visible || state == null) return
     val renderer = rememberOffscreenRenderer()
@@ -138,9 +143,31 @@ fun TonightSheet(
             onDeclineClouds = viewModel::declineClouds,
             widgetRow = widgetRow,
             shareButton = shareButton,
+            targets = targets,
+            targetActions =
+                observing?.let { vm ->
+                    TargetActions(
+                        onSetGear = vm::setGear,
+                        onOnlyVisible = vm::setOnlyVisible,
+                        // The party guides from the map, so the sheet goes for good.
+                        onStartParty = { span ->
+                            vm.startParty(span)?.let { id ->
+                                viewModel.close()
+                                onFind(id)
+                            }
+                        },
+                    )
+                },
         )
     }
 }
+
+/** What the telescope targets' controls do; null leaves the section out. */
+internal class TargetActions(
+    val onSetGear: (ObservingGear) -> Unit,
+    val onOnlyVisible: (Boolean) -> Unit,
+    val onStartParty: (PartySpan) -> Unit,
+)
 
 @Composable
 private fun ShareButton(button: TonightShareButtonState) {
@@ -171,6 +198,8 @@ internal fun TonightContent(
     onDeclineClouds: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
     shareButton: TonightShareButtonState? = null,
+    targets: ObservingState? = null,
+    targetActions: TargetActions? = null,
 ) {
     Column(
         Modifier
@@ -232,6 +261,16 @@ internal fun TonightContent(
             state.rows.forEach { Highlight(it, onOpenObject, onFind) }
         }
         state.pick?.let { PickSection(it, nightMode, onOpenPick, onFindPick, onSetLocation) }
+        if (targets != null && targetActions != null) {
+            ObservingSection(
+                targets,
+                onOpenObject = onOpenObject,
+                onFind = onFind,
+                onSetGear = targetActions.onSetGear,
+                onOnlyVisible = targetActions.onOnlyVisible,
+                onStartParty = targetActions.onStartParty,
+            )
+        }
         if (state.comingUp.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_coming_up_heading),

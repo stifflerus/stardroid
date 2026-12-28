@@ -91,6 +91,35 @@ class DataStoreSettings(
         }
     }
 
+    override val telescopeLimitingMagnitude: Flow<Double?> =
+        safeData().map { it[TELESCOPE_LIMITING_MAGNITUDE] }.distinctUntilChanged()
+
+    override suspend fun setTelescopeLimitingMagnitude(magnitude: Double?) {
+        dataStore.edit {
+            if (magnitude == null) {
+                it.remove(TELESCOPE_LIMITING_MAGNITUDE)
+            } else {
+                it[TELESCOPE_LIMITING_MAGNITUDE] = magnitude
+            }
+        }
+    }
+
+    override val bortleClass: Flow<Int?> =
+        safeData().map { it[BORTLE_CLASS] }.distinctUntilChanged()
+
+    override suspend fun setBortleClass(bortle: Int?) {
+        dataStore.edit {
+            if (bortle == null) it.remove(BORTLE_CLASS) else it[BORTLE_CLASS] = bortle
+        }
+    }
+
+    override val observingOnlyVisible: Flow<Boolean> =
+        boolean(OBSERVING_ONLY_VISIBLE, default = true)
+
+    override suspend fun setObservingOnlyVisible(enabled: Boolean) {
+        dataStore.edit { it[OBSERVING_ONLY_VISIBLE] = enabled }
+    }
+
     override val dimTowardHorizon: Flow<Boolean> = boolean(DIM_TOWARD_HORIZON, default = true)
 
     override suspend fun setDimTowardHorizon(enabled: Boolean) {
@@ -411,6 +440,13 @@ class DataStoreSettings(
         private val SHOW_SKY_GRADIENT = booleanPreferencesKey("show_sky_gradient")
 
         private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
+
+        private val TELESCOPE_LIMITING_MAGNITUDE =
+            doublePreferencesKey("telescope_limiting_magnitude")
+
+        private val BORTLE_CLASS = intPreferencesKey("bortle_class")
+
+        private val OBSERVING_ONLY_VISIBLE = booleanPreferencesKey("observing_only_visible")
 
         private val DIM_TOWARD_HORIZON = booleanPreferencesKey("dim_toward_horizon")
 

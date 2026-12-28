@@ -34,6 +34,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -41,6 +42,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -54,6 +56,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.google.android.stardroid.CatalogAccess
 import com.google.android.stardroid.R
@@ -139,7 +142,9 @@ import com.google.android.stardroid.ui.theme.SkyMapTheme
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
 import com.google.android.stardroid.ui.timetravel.toScrubberObjectRef
+import com.google.android.stardroid.ui.tonight.ObservingViewModel
 import com.google.android.stardroid.ui.tonight.RepositoryTonightClouds
+import com.google.android.stardroid.ui.tonight.StarPartyBar
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightSheet
@@ -147,6 +152,7 @@ import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.tonight.TonightWidgetRow
 import com.google.android.stardroid.ui.tonight.TonightWords
 import com.google.android.stardroid.ui.tonight.loadTextSource
+import com.google.android.stardroid.ui.tonight.observingTargets
 import com.google.android.stardroid.ui.tonight.pickInputs
 import com.google.android.stardroid.widget.MoonWidget
 import com.google.android.stardroid.widget.MoonWidgetReceiver
@@ -428,6 +434,35 @@ class MainActivity : ComponentActivity() {
                             settings,
                             experimentConfig,
                         ),
+                )
+            }
+        }
+    }
+
+    private val observingViewModel: ObservingViewModel by viewModels {
+        viewModelFactory {
+            initializer {
+                val appContext = applicationContext
+                ObservingViewModel(
+                    now = Clock.System::now,
+                    location = { settings.savedLocation.first() },
+                    targets = {
+                        observingTargets(
+                            catalogAccess.repository(),
+                            localeSource.current,
+                        )
+                    },
+                    settings = settings,
+                    words = {
+                        val format = formatTimeFor(appContext)
+                        TonightWords(
+                            NotificationText(loadTextSource(), format),
+                            format,
+                            formatDateFor(),
+                            formatDateMediumFor(),
+                            formatHourFor(appContext),
+                        )
+                    },
                 )
             }
         }
@@ -819,6 +854,24 @@ class MainActivity : ComponentActivity() {
                     },
                     experimentConfig = experimentConfig,
                 )
+                // Star party mode's bar rides over the map only, not over the other screens.
+                val route = navController.currentBackStackEntryAsState().value?.destination?.route
+                if (!gates.needsEula && !gates.needsWarmWelcome && route == Routes.MAP) {
+                    Box(Modifier.fillMaxSize()) {
+                        StarPartyBar(
+                            viewModel = observingViewModel,
+                            // Not a search of the user's own, so it stays out of the recents.
+                            onFind = {
+                                searchViewModel.selectById(
+                                    CelestialObjectId(it),
+                                    addToRecent = false,
+                                )
+                            },
+                            onClearGuide = searchViewModel::cancelSearch,
+                            modifier = Modifier.align(Alignment.TopCenter),
+                        )
+                    }
+                }
                 // An open request made over the terms or the tour is kept (visible stays true)
                 // and shows once they clear.
                 if (!gates.needsEula && !gates.needsWarmWelcome) {
@@ -843,6 +896,7 @@ class MainActivity : ComponentActivity() {
                             locationViewModel.requestSheet()
                         },
                         widgetRow = { TonightWidgetRow() },
+                        observing = observingViewModel,
                         share =
                             remember(experimentConfig, sharingEnabled) {
                                 if (sharingEnabled &&

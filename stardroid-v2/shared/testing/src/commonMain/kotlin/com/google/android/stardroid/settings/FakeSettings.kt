@@ -98,6 +98,30 @@ class FakeSettings : Settings {
         starColorsState.value = enabled
     }
 
+    val telescopeLimitState = MutableStateFlow<Double?>(null)
+
+    override val telescopeLimitingMagnitude: Flow<Double?> = telescopeLimitState
+
+    override suspend fun setTelescopeLimitingMagnitude(magnitude: Double?) {
+        telescopeLimitState.value = magnitude
+    }
+
+    val bortleState = MutableStateFlow<Int?>(null)
+
+    override val bortleClass: Flow<Int?> = bortleState
+
+    override suspend fun setBortleClass(bortle: Int?) {
+        bortleState.value = bortle
+    }
+
+    val observingOnlyVisibleState = MutableStateFlow(true)
+
+    override val observingOnlyVisible: Flow<Boolean> = observingOnlyVisibleState
+
+    override suspend fun setObservingOnlyVisible(enabled: Boolean) {
+        observingOnlyVisibleState.value = enabled
+    }
+
     val zoomRevealsState = MutableStateFlow(false)
 
     override val zoomReveals: Flow<Boolean> = zoomRevealsState

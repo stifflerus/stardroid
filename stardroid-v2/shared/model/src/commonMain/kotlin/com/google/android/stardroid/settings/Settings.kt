@@ -425,4 +425,22 @@ interface Settings {
     val anchorHintsShown: Flow<Int>
 
     suspend fun incrementAnchorHintsShown()
+
+    /**
+     * The faintest star the user's telescope shows, for the Tonight sheet's observing list
+     * (observing-list.md §3); null when unset.
+     */
+    val telescopeLimitingMagnitude: Flow<Double?>
+
+    suspend fun setTelescopeLimitingMagnitude(magnitude: Double?)
+
+    /** The user's sky as a Bortle class, 1 to 9, for the observing list; null when unset. */
+    val bortleClass: Flow<Int?>
+
+    suspend fun setBortleClass(bortle: Int?)
+
+    /** Whether the observing list hides what the telescope and sky can't show. Default on. */
+    val observingOnlyVisible: Flow<Boolean>
+
+    suspend fun setObservingOnlyVisible(enabled: Boolean)
 }

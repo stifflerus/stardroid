@@ -826,6 +826,65 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="tonight_tomorrow" translation_description="Right-hand note on a Coming up row in the Tonight sheet: the event is tomorrow">tomorrow</string>
     <string name="tonight_coming_up_new_moon_detail" translation_description="Second line of the new Moon row in the Tonight sheet\'s Coming up list, after its date: a new Moon gives the darkest skies of the month">Darkest skies of the month</string>
     <string name="tonight_pick_heading" translation_description="Heading of the Tonight sheet section showing one object chosen for the user to go and find tonight">Tonight\'s pick</string>
+    <string name="tonight_targets_heading" translation_description="Heading of the Tonight sheet section listing deep-sky objects and double stars to look at through a telescope tonight">Telescope targets</string>
+    <string name="tonight_targets_empty" translation_description="Tonight sheet, Telescope targets section: shown when no object on the list is high enough in a dark sky tonight">Nothing on the list is high in a dark sky tonight.</string>
+    <string name="tonight_targets_empty_gear" translation_description="Tonight sheet, Telescope targets section: shown when objects are up tonight but the user\'s telescope and sky settings filter all of them out">Nothing your telescope and sky can show is up tonight.</string>
+    <string name="tonight_target_window" translation_description="Tonight sheet, under a telescope target\'s name: when it is high enough to observe and where it is best. %1$s is the time it is first high enough, %2$s the time it gets too low or the sky gets light, %3$s the time it is highest, %4$s a compass point abbreviation like SSE, %5$d its altitude in degrees then">%1$s – %2$s · best %3$s, %4$s %5$d°</string>
+    <string name="tonight_target_window_now" translation_description="Tonight sheet, under a telescope target\'s name when it is already high enough to observe: %1$s is the time it gets too low or the sky gets light, %2$s the time it is highest, %3$s a compass point abbreviation like SSE, %4$d its altitude in degrees then">Up now until %1$s · best %2$s, %3$s %4$d°</string>
+    <string name="tonight_target_detail" translation_description="Tonight sheet, telescope target row: what the object is and how bright. %1$s is the kind of object, like Globular cluster; %2$.1f its magnitude">%1$s · mag %2$.1f</string>
+    <string name="tonight_target_detail_double" translation_description="Tonight sheet, telescope target row for a double star. %1$s is the words Double star; %2$.1f the brighter star\'s magnitude, %3$.1f the fainter star\'s magnitude, %4$.1f how far apart they are in arcseconds">%1$s · mag %2$.1f and %3$.1f · %4$.1f″ apart</string>
+    <string name="target_kind_open_cluster" translation_description="Kind of object in the Tonight sheet\'s telescope targets and the star-party bar">Open cluster</string>
+    <string name="target_kind_globular_cluster" translation_description="Kind of object in the Tonight sheet\'s telescope targets and the star-party bar">Globular cluster</string>
+    <string name="target_kind_planetary_nebula" translation_description="Kind of object in the Tonight sheet\'s telescope targets and the star-party bar">Planetary nebula</string>
+    <string name="target_kind_nebula" translation_description="Kind of object in the Tonight sheet\'s telescope targets and the star-party bar">Nebula</string>
+    <string name="target_kind_galaxy" translation_description="Kind of object in the Tonight sheet\'s telescope targets and the star-party bar">Galaxy</string>
+    <string name="target_kind_double_star" translation_description="Kind of object in the Tonight sheet\'s telescope targets and the star-party bar: two stars that look close together">Double star</string>
+    <string name="tonight_targets_show_all" translation_description="Button at the end of the Tonight sheet\'s telescope targets that shows the whole list; %1$d is how many targets there are in all">Show all %1$d</string>
+    <string name="tonight_targets_show_fewer" translation_description="Button at the end of the Tonight sheet\'s expanded telescope targets that shortens the list again">Show fewer</string>
+    <string name="tonight_gear_unset" translation_description="Tonight sheet, Telescope targets section: invites the user to enter their telescope and sky so the list shows only what they can see">Add your telescope and sky to see only what you can find.</string>
+    <string name="tonight_gear_both" translation_description="Tonight sheet, Telescope targets section: the user\'s settings. %1$.1f is the faintest star magnitude their telescope shows, %2$d their sky\'s Bortle class from 1 (darkest) to 9">Telescope limit mag %1$.1f · Bortle %2$d sky</string>
+    <string name="tonight_gear_limit" translation_description="Tonight sheet, Telescope targets section: the user\'s setting. %1$.1f is the faintest star magnitude their telescope shows">Telescope limit mag %1$.1f</string>
+    <string name="tonight_gear_bortle" translation_description="Tonight sheet, Telescope targets section: the user\'s setting. %1$d is their sky\'s Bortle class from 1 (darkest) to 9">Bortle %1$d sky</string>
+    <string name="tonight_gear_edit" translation_description="Button in the Tonight sheet\'s Telescope targets section that opens the dialog for the user\'s telescope and sky">Edit</string>
+    <string name="tonight_gear_set_up" translation_description="Button in the Tonight sheet\'s Telescope targets section that opens the dialog for the user\'s telescope and sky, when nothing is set yet">Set up</string>
+    <string name="tonight_only_visible" translation_description="Switch in the Tonight sheet\'s Telescope targets section: hide objects the user\'s telescope and sky are unlikely to show">Only what I can likely see</string>
+    <string name="tonight_hidden_count" translation_description="Tonight sheet, beside the Only what I can likely see switch: how many targets it hides. %1$d is that number">Hiding %1$d</string>
+    <string name="gear_dialog_title" translation_description="Title of the dialog where the user describes their telescope and sky for the Tonight sheet\'s telescope targets">Your telescope and sky</string>
+    <string name="gear_dialog_limit" translation_description="Label in the telescope dialog above a slider: the faintest star magnitude the telescope shows. %1$.1f is the value chosen">Limiting magnitude: %1$.1f</string>
+    <string name="gear_dialog_limit_help" translation_description="Help under the limiting magnitude slider in the telescope dialog, with rough values for common telescope sizes">The faintest star your telescope shows. Roughly 11 for a 60 mm (2.4 in) scope, 12.5 for 100 mm (4 in), 14 for 200 mm (8 in).</string>
+    <string name="gear_dialog_bortle" translation_description="Label in the telescope dialog above a slider for the darkness of the sky. %1$d is the Bortle class from 1 to 9, %2$s its description, like Suburban sky">Bortle %1$d: %2$s</string>
+    <string name="gear_dialog_bortle_help" translation_description="Help under the Bortle slider in the telescope dialog">How dark your sky is, from 1 at a remote dark site to 9 in a city centre.</string>
+    <string-array name="bortle_classes" translation_description="The nine Bortle sky classes from darkest (1) to brightest (9), shown in the telescope dialog as Bortle N: description">
+        <item>Excellent dark site</item>
+        <item>Typical dark site</item>
+        <item>Rural sky</item>
+        <item>Rural to suburban</item>
+        <item>Suburban sky</item>
+        <item>Bright suburban sky</item>
+        <item>Suburban to urban</item>
+        <item>City sky</item>
+        <item>Inner-city sky</item>
+    </string-array>
+    <string name="gear_dialog_save" translation_description="Button in the telescope dialog that saves the telescope and sky">Save</string>
+    <string name="gear_dialog_clear" translation_description="Button in the telescope dialog that forgets the telescope and sky, so the targets list is no longer filtered">Clear</string>
+    <string name="dialog_cancel" translation_description="Button that closes a Tonight sheet dialog (telescope settings or star party) without doing anything">Cancel</string>
+    <string name="star_party_button" translation_description="Button in the Tonight sheet that starts star party mode: Sky Map picks a random list of tonight\'s telescope targets and guides the user to each in turn">Star party mode</string>
+    <string name="star_party_dialog_title" translation_description="Title of the dialog that starts star party mode">Star party</string>
+    <string name="star_party_dialog_body" translation_description="Explanation in the dialog that starts star party mode">Sky Map picks targets from tonight\'s list in random order and guides you to each one. Tap Found it or Skip to move on.</string>
+    <string name="star_party_span_1h" translation_description="Option in the star party dialog: play targets that are up during the next hour">Next hour</string>
+    <string name="star_party_span_2h" translation_description="Option in the star party dialog: play targets that are up during the next two hours">Next 2 hours</string>
+    <string name="star_party_span_3h" translation_description="Option in the star party dialog: play targets that are up during the next three hours">Next 3 hours</string>
+    <string name="star_party_span_night" translation_description="Option in the star party dialog: play targets that are up during the rest of the night">Rest of the night</string>
+    <string name="star_party_targets" translation_description="Beside an option in the star party dialog: how many targets the playlist would have; %1$d is the number">%1$d targets</string>
+    <string name="star_party_start" translation_description="Button in the star party dialog that starts it">Start</string>
+    <string name="star_party_progress" translation_description="Small heading on the star-party bar over the map: %1$d is the number of the target being looked for, %2$d how many there are">Star party · %1$d of %2$d</string>
+    <string name="star_party_found" translation_description="Button on the star-party bar: the user found the target, go to the next">Found it</string>
+    <string name="star_party_skip" translation_description="Button on the star-party bar: skip this target and go to the next">Skip</string>
+    <string name="star_party_guide" translation_description="Button on the star-party bar: point the map at the current target again">Guide me</string>
+    <string name="star_party_end" translation_description="Content description of the close button on the star-party bar, which ends star party mode">End star party</string>
+    <string name="star_party_over" translation_description="Heading on the star-party bar when the playlist is finished">Star party over</string>
+    <string name="star_party_score" translation_description="On the star-party bar when the playlist is finished: %1$d is how many targets the user found, %2$d how many there were">You found %1$d of %2$d targets.</string>
+    <string name="star_party_done" translation_description="Button on the finished star-party bar that closes it">Done</string>
     <string name="tonight_equipment_naked_eye" translation_description="Small label on tonight\'s pick in the Tonight sheet: the object can be seen with the eyes alone, no binoculars or telescope">Naked eye</string>
     <string name="tonight_equipment_binoculars" translation_description="Small label on tonight\'s pick in the Tonight sheet: binoculars are needed to see the object">Binoculars</string>
     <string name="tonight_equipment_telescope" translation_description="Small label on tonight\'s pick in the Tonight sheet: a telescope is needed to see the object">Telescope</string>
